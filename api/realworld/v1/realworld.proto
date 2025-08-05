@@ -1,0 +1,252 @@
+syntax = "proto3";
+
+package realworld.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "realworld/v1/entity.proto";
+
+option go_package = "realworld-gokratos/api/realworld/v1;v1";
+
+service RealWorldService {
+  rpc Login(LoginRequest) returns (LoginResponse) {
+    option (google.api.http) = {
+      post: "/api/users/login"
+      body: "*"
+    };
+  }
+  rpc Register(RegisterRequest) returns (RegisterResponse) {
+    option (google.api.http) = {
+      post: "/api/users"
+      body: "*"
+    };
+  }
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {get: "/api/user"};
+  }
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option (google.api.http) = {
+      put: "/api/user"
+      body: "*"
+    };
+  }
+  rpc GetProfile(GetProfileRequest) returns (GetProfileResponse) {
+    option (google.api.http) = {get: "/api/profiles/{username}"};
+  }
+  rpc FollowUser(FollowUserRequest) returns (FollowUserResponse) {
+    option (google.api.http) = {
+      post: "/api/profiles/{username}/follow"
+      body: "*"
+    };
+  }
+  rpc UnfollowUser(UnfollowUserRequest) returns (UnfollowUserResponse) {
+    option (google.api.http) = {delete: "/api/profiles/{username}/follow"};
+  }
+  rpc ListArticles(ListArticlesRequest) returns (ListArticlesResponse) {
+    option (google.api.http) = {get: "/api/articles"};
+  }
+  rpc FeedArticles(FeedArticlesRequest) returns (FeedArticlesResponse) {
+    option (google.api.http) = {get: "/api/articles/feed"};
+  }
+  rpc GetArticle(GetArticleRequest) returns (GetArticleResponse) {
+    option (google.api.http) = {get: "/api/articles/{slug}"};
+  }
+  rpc CreateArticle(CreateArticleRequest) returns (CreateArticleResponse) {
+    option (google.api.http) = {
+      post: "/api/articles"
+      body: "*"
+    };
+  }
+  rpc UpdateArticle(UpdateArticleRequest) returns (UpdateArticleResponse) {
+    option (google.api.http) = {
+      put: "/api/articles/{slug}"
+      body: "*"
+    };
+  }
+  rpc DeleteArticle(DeleteArticleRequest) returns (DeleteArticleResponse) {
+    option (google.api.http) = {delete: "/api/articles/{slug}"};
+  }
+  rpc FavoriteArticle(FavoriteArticleRequest) returns (FavoriteArticleResponse) {
+    option (google.api.http) = {
+      post: "/api/articles/{slug}/favorite"
+      body: "*"
+    };
+  }
+  rpc UnfavoriteArticle(UnfavoriteArticleRequest) returns (UnfavoriteArticleResponse) {
+    option (google.api.http) = {delete: "/api/articles/{slug}/favorite"};
+  }
+  rpc CreateComment(CreateCommentRequest) returns (CreateCommentResponse) {
+    option (google.api.http) = {
+      post: "/api/articles/{slug}/comments"
+      body: "*"
+    };
+  }
+  rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse) {
+    option (google.api.http) = {get: "/api/articles/{slug}/comments"};
+  }
+  rpc DeleteComment(DeleteCommentRequest) returns (DeleteCommentResponse) {
+    option (google.api.http) = {delete: "/api/articles/{slug}/comments/{id}"};
+  }
+  rpc ListTags(ListTagsRequest) returns (ListTagsResponse) {
+    option (google.api.http) = {get: "/api/tags"};
+  }
+}
+
+message LoginRequest {
+  User user = 1;
+}
+
+message LoginResponse {
+  User user = 1;
+}
+
+message RegisterRequest {
+  User user = 1;
+  google.protobuf.FieldMask create_mask = 2;
+}
+
+message RegisterResponse {
+  User user = 1;
+}
+
+message GetUserRequest {}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  User user = 1;
+}
+
+message UpdateUserResponse {
+  User user = 1;
+  google.protobuf.FieldMask update_mask = 2;
+}
+
+message GetProfileRequest {
+  string username = 1;
+}
+
+message GetProfileResponse {
+  Profile profile = 1;
+}
+
+message FollowUserRequest {
+  string username = 1;
+}
+
+message FollowUserResponse {
+  Profile profile = 1;
+}
+
+message UnfollowUserRequest {
+  string username = 1;
+}
+
+message UnfollowUserResponse {
+  Profile profile = 1;
+}
+
+message ListArticlesRequest {
+  string tag = 1;
+  string author = 2;
+  string favorited = 3;
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+message ListArticlesResponse {
+  repeated Article articles = 1;
+  int32 articlesCount = 2;
+}
+
+message FeedArticlesRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message FeedArticlesResponse {
+  repeated Article articles = 1;
+  int32 articlesCount = 2;
+}
+
+message GetArticleRequest {
+  string slug = 1;
+}
+
+message GetArticleResponse {
+  Article article = 1;
+}
+
+message CreateArticleRequest {
+  Article article = 1;
+  google.protobuf.FieldMask create_mask = 2;
+}
+
+message CreateArticleResponse {
+  Article article = 1;
+}
+
+message UpdateArticleRequest {
+  string slug = 1;
+  Article article = 2;
+  google.protobuf.FieldMask update_mask = 3;
+}
+
+message UpdateArticleResponse {
+  Article article = 1;
+}
+
+message DeleteArticleRequest {
+  string slug = 1;
+}
+
+message DeleteArticleResponse {}
+
+message FavoriteArticleRequest {
+  string slug = 1;
+}
+
+message FavoriteArticleResponse {
+  Article article = 1;
+}
+
+message UnfavoriteArticleRequest {
+  string slug = 1;
+}
+
+message UnfavoriteArticleResponse {
+  Article article = 1;
+}
+
+message CreateCommentRequest {
+  string slug = 1;
+  Comment comment = 2;
+  google.protobuf.FieldMask create_mask = 3;
+}
+
+message CreateCommentResponse {
+  Comment comment = 1;
+}
+
+message ListCommentsRequest {
+  string slug = 1;
+}
+
+message ListCommentsResponse {
+  repeated Comment comments = 1;
+}
+
+message DeleteCommentRequest {
+  string slug = 1;
+  int32 id = 2;
+}
+
+message DeleteCommentResponse {}
+
+message ListTagsRequest {}
+
+message ListTagsResponse {
+  repeated string tags = 1;
+}

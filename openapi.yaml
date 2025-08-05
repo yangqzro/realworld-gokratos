@@ -1,0 +1,622 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: RealWorldService API
+    version: 0.0.1
+paths:
+    /api/articles:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_ListArticles
+            parameters:
+                - name: tag
+                  in: query
+                  schema:
+                    type: string
+                - name: author
+                  in: query
+                  schema:
+                    type: string
+                - name: favorited
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: offset
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.ListArticlesResponse'
+        post:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_CreateArticle
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.CreateArticleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.CreateArticleResponse'
+    /api/articles/feed:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_FeedArticles
+            parameters:
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: offset
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.FeedArticlesResponse'
+    /api/articles/{slug}:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_GetArticle
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.GetArticleResponse'
+        put:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_UpdateArticle
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.UpdateArticleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.UpdateArticleResponse'
+        delete:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_DeleteArticle
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.DeleteArticleResponse'
+    /api/articles/{slug}/comments:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_ListComments
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.ListCommentsResponse'
+        post:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_CreateComment
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.CreateCommentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.CreateCommentResponse'
+    /api/articles/{slug}/comments/{id}:
+        delete:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_DeleteComment
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.DeleteCommentResponse'
+    /api/articles/{slug}/favorite:
+        post:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_FavoriteArticle
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.FavoriteArticleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.FavoriteArticleResponse'
+        delete:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_UnfavoriteArticle
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.UnfavoriteArticleResponse'
+    /api/profiles/{username}:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_GetProfile
+            parameters:
+                - name: username
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.GetProfileResponse'
+    /api/profiles/{username}/follow:
+        post:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_FollowUser
+            parameters:
+                - name: username
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.FollowUserRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.FollowUserResponse'
+        delete:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_UnfollowUser
+            parameters:
+                - name: username
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.UnfollowUserResponse'
+    /api/tags:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_ListTags
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.ListTagsResponse'
+    /api/user:
+        get:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_GetUser
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.GetUserResponse'
+        put:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_UpdateUser
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.UpdateUserRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.UpdateUserResponse'
+    /api/users:
+        post:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_Register
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.RegisterRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.RegisterResponse'
+    /api/users/login:
+        post:
+            tags:
+                - RealWorldService
+            operationId: RealWorldService_Login
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/realworld.v1.LoginRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/realworld.v1.LoginResponse'
+components:
+    schemas:
+        realworld.v1.Article:
+            type: object
+            properties:
+                slug:
+                    type: string
+                title:
+                    type: string
+                description:
+                    type: string
+                body:
+                    type: string
+                tagList:
+                    type: array
+                    items:
+                        type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+                favorited:
+                    type: boolean
+                favoritesCount:
+                    type: integer
+                    description: int64 类型通过 protojson 库序列化成 json 时，会转成字符串，int32 类型不会
+                    format: int32
+                author:
+                    $ref: '#/components/schemas/realworld.v1.Profile'
+        realworld.v1.Comment:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    format: int32
+                body:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+                author:
+                    $ref: '#/components/schemas/realworld.v1.Profile'
+        realworld.v1.CreateArticleRequest:
+            type: object
+            properties:
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+                createMask:
+                    type: string
+                    format: field-mask
+        realworld.v1.CreateArticleResponse:
+            type: object
+            properties:
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+        realworld.v1.CreateCommentRequest:
+            type: object
+            properties:
+                slug:
+                    type: string
+                comment:
+                    $ref: '#/components/schemas/realworld.v1.Comment'
+                createMask:
+                    type: string
+                    format: field-mask
+        realworld.v1.CreateCommentResponse:
+            type: object
+            properties:
+                comment:
+                    $ref: '#/components/schemas/realworld.v1.Comment'
+        realworld.v1.DeleteArticleResponse:
+            type: object
+            properties: {}
+        realworld.v1.DeleteCommentResponse:
+            type: object
+            properties: {}
+        realworld.v1.FavoriteArticleRequest:
+            type: object
+            properties:
+                slug:
+                    type: string
+        realworld.v1.FavoriteArticleResponse:
+            type: object
+            properties:
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+        realworld.v1.FeedArticlesResponse:
+            type: object
+            properties:
+                articles:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/realworld.v1.Article'
+                articlesCount:
+                    type: integer
+                    format: int32
+        realworld.v1.FollowUserRequest:
+            type: object
+            properties:
+                username:
+                    type: string
+        realworld.v1.FollowUserResponse:
+            type: object
+            properties:
+                profile:
+                    $ref: '#/components/schemas/realworld.v1.Profile'
+        realworld.v1.GetArticleResponse:
+            type: object
+            properties:
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+        realworld.v1.GetProfileResponse:
+            type: object
+            properties:
+                profile:
+                    $ref: '#/components/schemas/realworld.v1.Profile'
+        realworld.v1.GetUserResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+        realworld.v1.ListArticlesResponse:
+            type: object
+            properties:
+                articles:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/realworld.v1.Article'
+                articlesCount:
+                    type: integer
+                    format: int32
+        realworld.v1.ListCommentsResponse:
+            type: object
+            properties:
+                comments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/realworld.v1.Comment'
+        realworld.v1.ListTagsResponse:
+            type: object
+            properties:
+                tags:
+                    type: array
+                    items:
+                        type: string
+        realworld.v1.LoginRequest:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+        realworld.v1.LoginResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+        realworld.v1.Profile:
+            type: object
+            properties:
+                username:
+                    type: string
+                bio:
+                    type: string
+                image:
+                    type: string
+                following:
+                    type: boolean
+        realworld.v1.RegisterRequest:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+                createMask:
+                    type: string
+                    format: field-mask
+        realworld.v1.RegisterResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+        realworld.v1.UnfavoriteArticleResponse:
+            type: object
+            properties:
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+        realworld.v1.UnfollowUserResponse:
+            type: object
+            properties:
+                profile:
+                    $ref: '#/components/schemas/realworld.v1.Profile'
+        realworld.v1.UpdateArticleRequest:
+            type: object
+            properties:
+                slug:
+                    type: string
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+                updateMask:
+                    type: string
+                    format: field-mask
+        realworld.v1.UpdateArticleResponse:
+            type: object
+            properties:
+                article:
+                    $ref: '#/components/schemas/realworld.v1.Article'
+        realworld.v1.UpdateUserRequest:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+        realworld.v1.UpdateUserResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/realworld.v1.User'
+                updateMask:
+                    type: string
+                    format: field-mask
+        realworld.v1.User:
+            type: object
+            properties:
+                username:
+                    type: string
+                email:
+                    type: string
+                password:
+                    type: string
+                token:
+                    type: string
+                bio:
+                    type: string
+                image:
+                    type: string
+tags:
+    - name: RealWorldService
